@@ -14,13 +14,13 @@ h2[id]{scroll-margin-top:16px}
 </head>
 <body>
 <h1>ReFit Privacy Policy</h1>
-<small>Last updated: 16 November 2026</small>
+<small>Last updated: 11 December 2026</small>
 <p>ReFit ("the app", published as <strong>ReFitIQ</strong>) is provided by Bradshaw Automation. This policy explains what information the app collects, how it is used, and the choices you have.</p>
 <p><strong>Looking for how to delete your account?</strong> See <a href="#account-deletion">Deleting your account and data</a>.</p>
 <h2>Information we collect</h2>
 <ul>
 <li><strong>Account information</strong> — your email address, password (stored securely by our authentication provider), and the display name you choose.</li>
-<li><strong>Content you create</strong> — photos, short videos with sound, voice recordings and their transcriptions, written notes, parts and teardown documentation, and the labels/QR codes you record while using the app.</li>
+<li><strong>Content you create</strong> — photos, short videos with sound, voice recordings and their transcriptions, written notes, parts and teardown documentation, and the labels/QR codes you record while using the app. To make search by photo work, the app also keeps a short text description of each part photo, with a numeric index of that description (see <a href="#openai">Content sent to OpenAI</a>).</li>
 <li id="location"><strong>Location when you scan a part</strong> — when you scan a part's QR sticker in the app and you have allowed location, the phone's location at that moment, how accurate it was, and the time, saved with your name on that part's scan history. Location is used only while you are using the app, never in the background, and only at the moment of a scan. If you do not allow location, the scan is saved without it. A part's scan history is visible only to the people in your shop who can open that part.</li>
 <li><strong>Basic usage data</strong> — information needed to operate the app, such as which account created or changed a record.</li>
 <li><strong>Error reports</strong> — when something fails in the app, a report of what went wrong so we can fix it: the error message and where in the app it happened, the app and update version, whether the phone runs iOS or Android, and the job or part file involved.</li>
@@ -34,7 +34,17 @@ h2[id]{scroll-margin-top:16px}
 <h2>How we use it</h2>
 <p>We use this information solely to provide and operate the app — to store your documentation, sync it across your shop's account, and let your team access the records they are permitted to see. We do not use your information for advertising, and we do not sell it.</p>
 <h2>Where it is stored</h2>
-<p>Your data is stored using Supabase, our database and hosting provider, on secured infrastructure. We share information only with service providers that help us operate the app, and only as needed to do so. We do not share location with anyone outside your shop. Voice notes are sent to OpenAI, which turns them into text for us (hands-free answers are not; see above). Notifications are delivered through Expo's push notification service, which passes them to Apple or Google to reach your phone.</p>
+<p>Your data is stored using Supabase, our database and hosting provider, on secured infrastructure. We share information only with service providers that help us operate the app, and only as needed to do so. We do not share location with anyone outside your shop. Notifications are delivered through Expo's push notification service, which passes them to Apple or Google to reach your phone.</p>
+<h3 id="openai">Content sent to OpenAI</h3>
+<p>Some features send content to OpenAI, which processes it for us and sends back the result:</p>
+<ul>
+<li><strong>Voice notes</strong>, which OpenAI turns into text. Hands-free answers are not sent (see <a href="#on-device">Handled on your phone</a>).</li>
+<li><strong>A part's video</strong>, when you use <em>Fill fasteners from video</em>: the video is sent so OpenAI can turn its sound into text.</li>
+<li><strong>Part photos, for search by photo.</strong> Each part photo is sent to OpenAI once, automatically, to get a short description of what it shows. That description is stored with the photo in our database so that similar parts can be found. A photo you search with is described the same way and deleted after the search.</li>
+<li><strong>Photos you ask about</strong>: a part's photo, or a photo of a gasket's cut end, when you ask the app to suggest what it is or what to order; and a photo of a work-order sheet when you have the app read its splits.</li>
+<li><strong>Fastener details</strong> (size, type, material and condition notes) when you ask the app to suggest the details that are missing.</li>
+</ul>
+<p>Suggestions, and splits read from a photo, are shown to you to check; nothing from them is saved until you save it. OpenAI's own privacy policy is at <a href="https://openai.com/policies/privacy-policy/">openai.com/policies/privacy-policy</a>.</p>
 <h2 id="account-deletion">Deleting your account and data</h2>
 <p>This section applies to <strong>ReFitIQ</strong>, the mobile app provided by <strong>Bradshaw Automation</strong>. You can delete your account either from inside the app or by emailing us; you do not need to have the app installed.</p>
 
